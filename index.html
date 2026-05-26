@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080b0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mulmul">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Mulmul · Control Room</title>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">
+    <div class="logo">M</div>
+    <div>
+      <div class="title">Control Room</div>
+      <div class="sub"><span class="dot"></span> Live · FY 2026-27</div>
+    </div>
+  </div>
+  <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="overview"   class="active">Overview</button>
+  <button data-view="funnels">Funnels</button>
+  <button data-view="retention">Retention</button>
+  <button data-view="platforms">iOS · Android</button>
+  <button data-view="reviews">Reviews</button>
+  <button data-view="app_health">App Health</button>
+  <button data-view="compare">Compare</button>
+</nav>
+
+<section class="date-bar">
+  <input type="date" id="from" aria-label="From date">
+  <span class="sep">→</span>
+  <input type="date" id="to" aria-label="To date">
+  <button id="refresh" aria-label="Refresh">↻</button>
+</section>
+
+<div id="sync-status" class="sync-status"></div>
+
+<main id="content">
+  <div class="loading">
+    <div class="spinner"></div>
+    <div>Loading…</div>
+  </div>
+</main>
+
+<div id="install-prompt" class="install-prompt" hidden>
+  <span><strong>Add to Home Screen</strong> — Share → Add to Home Screen</span>
+  <button id="install-dismiss">×</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>
